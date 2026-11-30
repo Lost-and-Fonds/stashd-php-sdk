@@ -1,0 +1,13 @@
+{
+  "name": "example/minimal-input",
+  "description": "A deterministic external Stashd Input fixture",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "stashd/php-sdk": "0.4.0"
+  },
+  "repositories": [
+    {"type": "git", "url": "https://github.com/Lost-and-Fonds/stashd-php-sdk.git"},
+    {"type": "git", "url": "https://github.com/Lost-and-Fonds/plugin-api.git"}
+  ]
+}

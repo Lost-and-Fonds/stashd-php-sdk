@@ -1,0 +1,8 @@
+{
+  "id": "minimal-input",
+  "version": "1.0.0",
+  "contract": "stashd:plugin@0.19.0",
+  "components": {
+    "input": {"world": "input-world", "artifact": "input.php"}
+  }
+}

@@ -6,7 +6,7 @@
   "require": {
     "php": "^8.5",
     "php-64bit": "*",
-    "stashd/plugin-api": "0.19.0"
+    "stashd/plugin-api": "0.19.1"
   },
   "require-dev": {
     "nikic/php-parser": "^5.9",
@@ -34,26 +34,7 @@
   },
   "repositories": [
     {
-      "type": "package",
-      "package": {
-        "name": "stashd/plugin-api",
-        "version": "0.19.0",
-        "type": "library",
-        "license": "MIT",
-        "source": {
-          "type": "git",
-          "url": "https://github.com/Lost-and-Fonds/plugin-api.git",
-          "reference": "585e4a377935d9ec46b38572f65e6ec72983860b"
-        },
-        "dist": {
-          "type": "zip",
-          "url": "https://api.github.com/repos/Lost-and-Fonds/plugin-api/zipball/585e4a377935d9ec46b38572f65e6ec72983860b",
-          "reference": "585e4a377935d9ec46b38572f65e6ec72983860b"
-        }
-      }
-    },
-    {
-      "type": "vcs",
+      "type": "git",
       "url": "https://github.com/Lost-and-Fonds/plugin-api.git"
     }
   ],

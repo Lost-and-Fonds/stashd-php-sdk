@@ -187,9 +187,9 @@ def main():
     dependency = ROOT / 'vendor/stashd/plugin-api'
     lock = json.loads((ROOT / 'composer.lock').read_text())
     package = next(item for item in lock['packages'] if item['name'] == 'stashd/plugin-api')
-    reference = '585e4a377935d9ec46b38572f65e6ec72983860b'
-    if package['source']['reference'] != reference:
-        raise SystemExit('Unexpected plugin-api dependency reference')
+    reference = '48e8a1f82def769d919283c744b241daa02bda86'
+    if package['version'].removeprefix('v') != '0.19.1' or package['source']['reference'] != reference:
+        raise SystemExit('Unexpected plugin-api distribution version or reference')
     hashes = {'wit-schema.json': '87c4af58c5cf4f73c13b9500b25f112771dcd4b06d7f92fabd6f352155dd8f5a', 'rpc-v1-vectors.json': 'e9a019130d4cba7ca5816280111e5fbb912898509fb91159ae22949063e55b83', 'helper-process-vectors.json': 'b5b3d8b875e716dd6474f6a9e6a0a103945b9666e5739438d2417835bd49e6a7', 'plugin-package.schema.json': 'c7c0e384c1c44190b4ada2ee83d4aedd82b2a329972885e600fab937759d7388'}
     for local, upstream in [('wit-schema.json', 'schema/wit-schema.json'), ('plugin-package.schema.json', 'schema/plugin-package.schema.json'), ('rpc-v1-vectors.json', 'protocol/rpc-v1-vectors.json'), ('helper-process-vectors.json', 'protocol/helper-process-vectors.json')]:
         if (ROOT / 'resources/contract' / local).read_bytes() != (dependency / upstream).read_bytes():

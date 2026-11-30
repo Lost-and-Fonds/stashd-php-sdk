@@ -42,12 +42,28 @@ Throw `Input\Failure` with an `Input\ErrorKind`, message, and retryable flag
 for normal resolution, discovery, or acquisition failures. Probe exceptions
 remain execution failures, never false or typed lifecycle errors.
 
-The dependency is pinned to the verified 0.19 tag commit. Its upstream Composer
-metadata still declares 0.2.2, so this checkout uses an explicit package repository
-for that tag. Downstream applications must configure the same repository until
-upstream publishes corrected Composer metadata; Composer does not inherit dependency
-repository definitions. `composer check:contract` checks installed provenance and
-compares snapshots with the installed dependency before checking generated PHP.
+### Build an independent Input
+
+The [minimal Input example](examples/minimal-input/) is an independent Composer
+project. Its manifest registers one `input-world` component. Its executable
+calls `InputComponent::run($plugin)`; plugin authors do not configure RPC
+framing or import runtime classes. The example commits one Item, accepts a
+restart position in a new process, and stages four binary bytes.
+
+The proposed SDK tag is **`v0.4.0`**, requiring the proposed API distribution
+**`v0.19.1`**. That distribution contains the contract of the original
+`v0.19.0` Git tag: **WIT `stashd:plugin@0.19.0` over RPC v1**. The legacy SDK
+`0.3.x` and its API dependency `0.2.x` target the older host.
+
+Once both tags have been published, copy `examples/minimal-input/` outside
+the checkout and run `composer install --no-dev` there using 64-bit PHP 8.5.
+The root manifest lists both public Git repositories because Composer does
+not inherit repository definitions from dependencies. Keep the resolved lock
+file when packaging your plugin.
+
+See [release verification](docs/input-release-verification.md) for testing the
+installed executable against the scripted host. `composer check:contract`
+verifies provenance and the installed contract artifacts.
 
 ## Live helpers
 
